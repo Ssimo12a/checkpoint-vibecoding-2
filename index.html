@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Galerie Produits Premium</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>✨ Galerie Premium</h1>
+      <div class="header-controls">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Rechercher un produit...">
+          <span class="search-icon">🔍</span>
+        </div>
+        <button class="toggle-btn" onclick="toggleTheme()">
+          <span id="themeIcon">🌙</span> Mode
+        </button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="label">Total Produits</div>
+        <div class="value" id="totalProducts">6</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Favoris</div>
+        <div class="value" id="favoritesCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Visibles</div>
+        <div class="value" id="visibleProducts">6</div>
+      </div>
+    </div>
+
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-category="all" onclick="filterProducts('all')">
+        <span>Tous</span>
+      </button>
+      <button class="filter-btn" data-category="electronique" onclick="filterProducts('electronique')">
+        <span>Électronique</span>
+      </button>
+      <button class="filter-btn" data-category="mode" onclick="filterProducts('mode')">
+        <span>Mode</span>
+      </button>
+      <button class="filter-btn" data-category="maison" onclick="filterProducts('maison')">
+        <span>Maison</span>
+      </button>
+      <button class="filter-btn" data-category="sport" onclick="filterProducts('sport')">
+        <span>Sport</span>
+      </button>
+    </div>
+
+    <section class="gallery" id="gallery">
+      <!-- Les cartes seront générées dynamiquement -->
+    </section>
+
+    <div class="empty-state" id="emptyState">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      <h2>Aucun produit trouvé</h2>
+      <p>Essayez de modifier vos critères de recherche ou de filtre</p>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
